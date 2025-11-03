@@ -1,0 +1,229 @@
+/* Reset + base */
+:root{
+    --red: #d93027;
+    --orange: #ff7a18;
+    --yellow: #ffd166;
+    --bg: #fff7ef;
+    --text: #333;
+    --muted: #6b6b6b;
+    --card: #ffffff;
+    --glass: rgba(255,255,255,0.7);
+    --shadow: 0 6px 20px rgba(13,13,13,0.08);
+    --radius: 12px;
+    --max-width: 1100px;
+    font-family: "Montserrat", "Open Sans", system-ui, Arial, sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:linear-gradient(180deg,var(--bg),#fff);color:var(--text);-webkit-font-smoothing:antialiased}
+.container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+
+/* Header */
+header{
+    backdrop-filter: blur(6px);
+    position:sticky;
+    top:0;
+    z-index:40;
+    background:linear-gradient(90deg, rgba(217,48,39,0.06), rgba(255,122,24,0.03));
+    border-bottom:1px solid rgba(0,0,0,0.04);
+}
+.header-content{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;gap:1rem}
+.logo{display:flex;align-items:center;gap:0.75rem}
+.logo-icon img{width:56px;height:56px;border-radius:10px;object-fit:cover;box-shadow:var(--shadow)}
+.logo-text h1{font-size:1.05rem;color:var(--red);font-weight:700;margin:0}
+nav{display:flex;gap:1rem;align-items:center}
+nav ul{display:flex;gap:0.5rem;list-style:none;margin:0;padding:0}
+nav a{color:var(--text);text-decoration:none;padding:0.5rem .75rem;border-radius:8px;font-weight:600;display:inline-block}
+nav a:hover, nav a.active{background:linear-gradient(90deg,var(--orange),var(--red));color:#fff;box-shadow:var(--shadow)}
+.mobile-menu{display:none;cursor:pointer;font-size:1.4rem;padding:.25rem .5rem}
+
+/* Hero */
+.hero{position:relative;border-radius:var(--radius);overflow:hidden;margin:1.25rem 0;padding:2.5rem;background:linear-gradient(135deg,var(--red),var(--orange));color:#fff}
+.hero .hero-overlay{position:absolute;inset:0;mix-blend-mode:multiply;opacity:0.12}
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 360px;gap:1.25rem;align-items:center}
+.hero h1{font-size:2rem;line-height:1.05;margin-bottom:.4rem}
+.hero p{color:rgba(255,255,255,0.92);margin-bottom:1rem}
+.hero .cta{display:flex;gap:.75rem}
+.btn{display:inline-block;padding:.6rem .9rem;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+.btn:hover{filter:brightness(.97)}
+.btn-outline{background:transparent;border:2px solid rgba(0,0,0,0.06);color:var(--text);font-weight:700}
+.btn-ghost{background:transparent;border:2px dashed rgba(255,255,255,0.15);color:#fff}
+
+/* Cards / Programs */
+.section-title{margin:1.5rem 0 1rem}
+.section-title h2{font-size:1.4rem;color:var(--red);margin-bottom:.25rem}
+.section-title p{color:var(--muted)}
+
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.course-card{background:linear-gradient(180deg, #fff, var(--glass));border-radius:14px;padding:1rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.75rem;border:1px solid rgba(0,0,0,0.03)}
+.course-icon{height:80px;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,var(--yellow),var(--orange));display:flex;align-items:center;justify-content:center}
+.course-icon img{max-height:100%;max-width:100%}
+.course-header h3{color:var(--red);font-size:1.05rem;margin:0}
+.course-body p{color:var(--muted);font-size:.95rem;margin:0}
+
+/* Page header (internal pages) */
+.page-header{border-radius:12px;padding:2rem;background:linear-gradient(90deg, rgba(255,122,24,0.06), rgba(255,209,102,0.04));margin:1rem 0}
+.page-header h1{color:var(--red);margin:0}
+.page-header p{color:var(--muted);margin-top:.5rem}
+
+/* Calculator */
+.calculator-section{margin:1rem 0}
+.calculator-container{display:grid;grid-template-columns:1fr 360px;gap:1rem;align-items:start}
+.calculator-form{background:var(--card);padding:1rem;border-radius:12px;border:1px solid rgba(0,0,0,0.04);box-shadow:var(--shadow)}
+.calculator-form h3{color:var(--red);margin-bottom:.75rem}
+.form-group{margin-bottom:.75rem}
+.course-selection{display:grid;gap:.5rem}
+.course-checkbox{display:flex;justify-content:space-between;align-items:center;padding:.5rem .6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.6), transparent)}
+.course-checkbox input{margin-right:.5rem}
+.course-name{font-weight:600;color:var(--text)}
+.course-price{color:var(--muted)}
+.calculate-actions{text-align:right;margin-top:.5rem}
+
+/* Quote result */
+.quote-result{background:linear-gradient(180deg,#fff7f3, #fffdfb);border-radius:12px;padding:1rem;border:1px solid rgba(255,122,24,0.12)}
+.quote-result h3{color:var(--orange);margin:0 0 .5rem 0}
+.selected-courses ul{list-style:none;padding-left:0;margin:0}
+.breakdown-row{display:flex;justify-content:space-between;padding:.35rem 0;border-top:1px dashed rgba(0,0,0,0.03)}
+.breakdown-row.total{font-weight:800;color:var(--red);border-top:2px solid rgba(217,48,39,0.08)}
+
+/* Contact & footer */
+.contact-section{display:grid;grid-template-columns:1fr 360px;gap:1rem}
+.contact-info{background:var(--card);padding:1rem;border-radius:12px;box-shadow:var(--shadow)}
+.map-placeholder{height:160px;border-radius:8px;background:linear-gradient(90deg,var(--yellow),var(--orange));display:flex;align-items:center;justify-content:center;color:#6b3b00}
+
+/* Footer redesigned */
+footer{
+    margin-top:2rem;
+    padding:2rem 1rem;
+    background:linear-gradient(180deg, rgba(217,48,39,0.03), rgba(255,122,24,0.02));
+    border-top:1px solid rgba(0,0,0,0.04);
+    color:var(--muted);
+}
+.footer-content{
+    max-width:var(--max-width);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1rem;
+    align-items:start;
+}
+.footer-column{min-width:160px}
+.footer-brand{display:flex;gap:.75rem;align-items:center}
+.footer-brand img{width:48px;height:48px;border-radius:8px;box-shadow:var(--shadow)}
+.footer-links a{display:inline-block;color:var(--text);text-decoration:none;margin-bottom:.4rem}
+.footer-links a:hover{text-decoration:underline;color:var(--red)}
+.footer-meta{justify-self:end;text-align:right;color:var(--muted)}
+.footer-social{display:flex;gap:.5rem;margin-top:.5rem}
+.footer-social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#fff;border:1px solid rgba(0,0,0,0.04);box-shadow:var(--shadow);text-decoration:none;color:var(--red);font-weight:700}
+
+/* Professional footer */
+.site-footer{
+    background:linear-gradient(180deg, rgba(217,48,39,0.03), rgba(255,122,24,0.02));
+    border-top:1px solid rgba(0,0,0,0.04);
+    color:var(--muted);
+    padding:2.25rem 1rem;
+    margin-top:2.5rem;
+}
+.site-footer .footer-inner{
+    max-width:var(--max-width);
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap:1.25rem;
+    align-items:start;
+}
+footer {
+  background: #111;
+  color: #eee;
+  padding: 3rem 0 1rem;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-brand img.footer-logo {
+  width: 60px;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand h3 {
+  color: var(--red);
+  margin-bottom: 0.5rem;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: #fff;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links a {
+  color: #ccc;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.4rem;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--red);
+}
+
+.footer-contact p {
+  margin: 0.3rem 0;
+  color: #ccc;
+}
+
+.socials {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+}
+
+.socials img {
+  width: 22px;
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.socials img:hover {
+  opacity: 1;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+a.btn-outline, button.btn-outline{transition:all .15s ease}
+.course-card .btn-outline{align-self:start}
+
+/* Responsive */
+@media (max-width:900px){
+    .hero-content{grid-template-columns:1fr}
+    .calculator-container,.contact-section{grid-template-columns:1fr}
+    nav ul{display:none}
+    .mobile-menu{display:block}
+    nav.active ul{display:flex;flex-direction:column;background:linear-gradient(180deg,#fff,#fff);position:absolute;right:12px;top:64px;padding:0.75rem;border-radius:8px;box-shadow:var(--shadow)}
+    .footer-content{grid-template-columns:1fr;gap:.75rem}
+    .footer-meta{justify-self:start;text-align:left}
+    .site-footer .footer-inner{grid-template-columns:1fr;gap:.75rem}
+    .footer-bottom{flex-direction:column;align-items:flex-start}
+}

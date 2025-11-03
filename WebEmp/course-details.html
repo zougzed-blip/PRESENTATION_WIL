@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empowering the Nation — Course Details</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                  <div class="logo-icon"><img src="images/logoW.jpg" alt="logo" /></div>
+                  <div class="logo-text"><h1>Empowering the Nation</h1></div>
+                </div>
+                <div class="mobile-menu">☰</div>
+                <nav>
+                  <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="six-month-courses.html">6‑Month</a></li>
+                    <li><a href="six-week-courses.html">6‑Week</a></li>
+                    <li><a href="calculate-fees.html">Calculate</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                  </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    
+    <section class="course-detail-section">
+        <div class="container">
+            <div id="course-detail" class="course-detail"></div>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Empowering the Nation</h3>
+                    <p>Empowering the Nation is a non-profit organization dedicated to providing accessible and high-quality training and education to all.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="six-month-courses.html">6‑Month Courses</a></li>
+                        <li><a href="six-week-courses.html">6‑Week Courses</a></li>
+                        <li><a href="calculate-fees.html">Calculate Fees</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li><a href="https://facebook.com/empoweringthenation">Facebook</a></li>
+                        <li><a href="https://twitter.com/empoweringthenation">Twitter</a></li>
+                        <li><a href="https://instagram.com/empoweringthenation">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // course data kept in page for simplicity
+        const courseData = {
+            'first-aid': {
+                title: 'First Aid & Safety',
+                duration: '6 months',
+                fee: 1500,
+                desc: 'Full first aid certification, emergency response, workplace safety and basic care.',
+                image: 'images/aidP.jpg',
+                backLink: 'six-month-courses.html'
+            },
+            'sewing': {
+                title: 'Sewing & Textiles',
+                duration: '6 months',
+                fee: 1800,
+                desc: 'Garment construction, repairs, basic tailoring and small business skills.',
+                image: 'images/sewingP.jpg',
+                backLink: 'six-month-courses.html'
+            },
+            'landscaping': {
+                title: 'Landscaping & Gardening',
+                duration: '6 months',
+                fee: 1700,
+                desc: 'Plant care, design basics, safe tool use and client skills for garden work.',
+                image: 'images/landP.jpg',
+                backLink: 'six-month-courses.html'
+            },
+            'cooking': {
+                title: 'Home Cooking',
+                duration: '6 weeks',
+                fee: 1000,
+                desc: 'Safe food handling, simple recipes and catering basics.',
+                image: 'images/cookP.jpg',
+                backLink: 'six-week-courses.html'
+            },
+            'child-minding': {
+                title: 'Child Minding',
+                duration: '6 weeks',
+                fee: 1200,
+                desc: 'Child care basics, safety and age‑appropriate activities.',
+                image: 'images/childP.jpg',
+                backLink: 'six-week-courses.html'
+            },
+            'garden-maintenance': {
+                title: 'Garden Maintenance',
+                duration: '6 weeks',
+                fee: 900,
+                desc: 'Quick skills for pruning, watering and basic maintenance.',
+                image: 'images/gEDp.jpg',
+                backLink: 'six-week-courses.html'
+            }
+        };
+
+        function getCourseFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('course');
+        }
+
+        function displayCourseDetails() {
+            const courseKey = getCourseFromURL();
+            const container = document.getElementById('course-detail');
+
+            if (!courseKey || !courseData[courseKey]) {
+                container.innerHTML = `<div class="page-header"><h1>Course not found</h1><p>The course you requested does not exist.</p><a class="btn btn-outline" href="index.html">Back to Home</a></div>`;
+                return;
+            }
+
+            const c = courseData[courseKey];
+            container.innerHTML = `
+                <div class="course-card" style="display:flex;gap:1rem;align-items:flex-start;">
+                    <div style="flex:0 0 220px;">
+                        <img src="${c.image}" alt="${c.title}" style="width:100%;border-radius:12px;box-shadow:var(--shadow)"/>
+                    </div>
+                    <div style="flex:1;">
+                        <h2 style="color:var(--red);margin-bottom:.25rem">${c.title}</h2>
+                        <p style="color:var(--muted);margin-bottom:.5rem">${c.duration} • Fee: R${c.fee}</p>
+                        <p style="margin-bottom:.75rem">${c.desc}</p>
+                        <div style="display:flex;gap:.5rem">
+                          <a class="btn" href="${c.backLink}">All courses</a>
+                          <a class="btn btn-outline" href="calculate-fees.html">Calculate Fees</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', displayCourseDetails);
+    </script>
+</body>
+</html>

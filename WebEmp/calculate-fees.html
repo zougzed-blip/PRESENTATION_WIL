@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Empowering the Nation — Calculate Fees</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header>
+  <div class="container header-content">
+    <div class="logo">
+      <div class="logo-icon"><img src="images/logoW.jpg" alt="logo"/></div>
+      <div class="logo-text"><h1>Empowering the Nation</h1></div>
+    </div>
+
+    <div class="mobile-menu">☰</div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="six-month-courses.html">6‑Month</a></li>
+        <li><a href="six-week-courses.html">6‑Week</a></li>
+        <li><a class="active" href="calculate-fees.html">Calculate</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header container">
+  <h1>Get an Instant Quote</h1>
+  <p>Select courses from the 6‑Month and 6‑Week lists below — prices are shown and the quote updates when you calculate.</p>
+</section>
+
+<section class="calculator-section container">
+  <div class="calculator-container">
+    <div class="calculator-form" aria-labelledby="choose-courses">
+      <h3 id="choose-courses">Choose Courses</h3>
+
+      <div class="form-group">
+        <strong style="color:var(--red)">6‑Month Programs</strong>
+        <div class="course-selection" id="six-month-list" aria-describedby="six-month-desc">
+          <div id="six-month-desc" style="display:none">Longer programs prices</div>
+
+          <label class="course-checkbox">
+            <span><input type="checkbox" data-fee="1500" value="First Aid & Safety"> <span class="course-name">First Aid & Safety</span></span>
+            <span class="course-price">R1500</span>
+          </label>
+
+          <label class="course-checkbox">
+            <span><input type="checkbox" data-fee="1800" value="Sewing & Textiles"> <span class="course-name">Sewing & Textiles</span></span>
+            <span class="course-price">R1800</span>
+          </label>
+
+          <label class="course-checkbox">
+            <span><input type="checkbox" data-fee="1700" value="Landscaping & Gardening"> <span class="course-name">Landscaping & Gardening</span></span>
+            <span class="course-price">R1700</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:0.75rem">
+        <strong style="color:var(--red)">6‑Week Intensives</strong>
+        <div class="course-selection" id="six-week-list">
+          <label class="course-checkbox">
+            <span><input type="checkbox" data-fee="1000" value="Home Cooking"> <span class="course-name">Home Cooking</span></span>
+            <span class="course-price">R1000</span>
+          </label>
+
+          <label class="course-checkbox">
+            <span><input type="checkbox" data-fee="1200" value="Child Minding"> <span class="course-name">Child Minding</span></span>
+            <span class="course-price">R1200</span>
+          </label>
+
+          <label class="course-checkbox">
+            <span><input type="checkbox" data-fee="900" value="Garden Maintenance"> <span class="course-name">Garden Maintenance</span></span>
+            <span class="course-price">R900</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="calculate-actions">
+        <button id="calculate-btn" class="btn" type="button">Calculate Quote</button>
+      </div>
+    </div>
+
+    <div id="quote-result" class="quote-result" style="display:none;">
+      <h3>Quote Summary</h3>
+
+      <div class="selected-courses">
+        <strong>Selected courses</strong>
+        <ul id="selected-list"></ul>
+      </div>
+
+      <div class="quote-breakdown" style="margin-top:.5rem">
+        <div class="breakdown-row"><span>Subtotal</span><span id="subtotal">R0</span></div>
+        <div class="breakdown-row discount"><span>Discount</span><span id="discount">R0</span></div>
+        <div class="breakdown-row total"><span>Total</span><span id="total">R0</span></div>
+      </div>
+
+      <div style="margin-top:.5rem;text-align:right">
+        <a class="btn btn-outline" href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="images/logoW.jpg" alt="Empowering the Nation Logo" class="footer-logo" />
+        <h3>Empowering the Nation</h3>
+        <p>Building skills. Creating opportunities. Changing lives across Johannesburg.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="six-month-courses.html">6-Month Courses</a></li>
+          <li><a href="six-week-courses.html">6-Week Courses</a></li>
+          <li><a href="calculate-fees.html">Calculate Fees</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p> Johannesburg, South Africa</p>
+        <p> +27 11 123 4567</p>
+        <p> info@empowerthenation.org</p>
+
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><img src="images/icon-fb.svg" alt="Facebook"></a>
+          <a href="#" aria-label="Instagram"><img src="images/icon-ig.svg" alt="Instagram"></a>
+          <a href="#" aria-label="LinkedIn"><img src="images/icon-in.svg" alt="LinkedIn"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Empowering the Nation — All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const calculateBtn = document.getElementById('calculate-btn');
+  const quoteResult = document.getElementById('quote-result');
+  const selectedList = document.getElementById('selected-list');
+  const subtotalEl = document.getElementById('subtotal');
+  const discountEl = document.getElementById('discount');
+  const totalEl = document.getElementById('total');
+
+  calculateBtn.addEventListener('click', function(){
+    const checked = Array.from(document.querySelectorAll('.calculator-form input[type="checkbox"]:checked'));
+    const selected = checked.map(c => ({ name:c.value, fee: Number(c.dataset.fee) }));
+    let subtotal = selected.reduce((s,c) => s + c.fee, 0);
+
+    // Discount rules: 5% for 2 courses, 10% for 3+ courses
+    let discountRate = 0;
+    if (selected.length === 2) discountRate = 0.05;
+    else if (selected.length >= 3) discountRate = 0.10;
+
+    const discount = Math.round(subtotal * discountRate);
+    const total = subtotal - discount;
+
+    // Render selected items
+    selectedList.innerHTML = '';
+    if (selected.length === 0) {
+      selectedList.innerHTML = '<li style="color:var(--muted)">No courses selected</li>';
+    } else {
+      selected.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = `${s.name} — R${s.fee}`;
+        selectedList.appendChild(li);
+      });
+    }
+
+    subtotalEl.textContent = `R${subtotal}`;
+    discountEl.textContent = `R${discount} (${Math.round(discountRate*100)}%)`;
+    totalEl.textContent = `R${total}`;
+
+    quoteResult.style.display = 'block';
+    quoteResult.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
